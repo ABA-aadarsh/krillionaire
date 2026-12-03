@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Krillionaire",
+  "version": "0.1.0",
+  "description": "Auto-plays Krillion's Daily Dive (and later Puffer Party) with an AI answerer.",
+  "permissions": [
+    "storage",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://krillion.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "krillionaire@krillion.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

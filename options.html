@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Krillionaire — Options</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; padding: 32px; background: #050a14; color: #dbe9ff;
+      font: 14px/1.6 system-ui, sans-serif; max-width: 560px;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p.sub { margin: 0 0 24px; color: #7d95b8; }
+    label { display: block; margin: 20px 0 6px; color: #9fb8dd; }
+    input[type="password"], input[type="text"] {
+      width: 100%; box-sizing: border-box; padding: 9px 10px;
+      background: #0a1220; color: #dbe9ff; border: 1px solid #24405f;
+      border-radius: 6px; font: inherit;
+    }
+    .row { display: flex; gap: 16px; align-items: center; margin-top: 20px; }
+    button {
+      padding: 9px 16px; border-radius: 6px; border: 1px solid #2c4a6e;
+      background: #0f2238; color: #dbe9ff; font: inherit; cursor: pointer;
+    }
+    button.primary { background: #0e4b72; border-color: #2b78a8; }
+    #status { margin-top: 16px; min-height: 1.4em; color: #7fe0b0; }
+    #status.err { color: #ff9f9f; }
+    .hint { color: #7d95b8; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Krillionaire</h1>
+  <p class="sub">AI answerer for Krillion. Keys are stored locally in your browser.</p>
+
+  <label for="apiKey">OpenRouter API key</label>
+  <input id="apiKey" type="password" placeholder="sk-or-…" autocomplete="off" />
+  <div class="hint">Create one at openrouter.ai/settings/keys. Stored in storage.local only.</div>
+
+  <label for="model">Model</label>
+  <input id="model" type="text" value="deepseek/deepseek-v4.1-flash-1017" />
+
+  <label><input id="autoPlay" type="checkbox" checked /> Auto-play when a prompt appears</label>
+
+  <div class="row">
+    <button id="save" class="primary">Save</button>
+    <button id="test">Save &amp; test</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
