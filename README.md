@@ -1,10 +1,11 @@
-# Krillionaire 🪙
+# Krillionaire
+
+<p align="center">
+  <img src="assets/logo.png" alt="Krillionaire logo" width="180">
+</p>
 
 A Firefox extension that auto-plays [Krillion](https://krillion.io/) using an AI
-answerer. Daily Dive is implemented; Puffer Party is planned.
-
-The name is a play on "krill" + "billionaire" — the bot's job is to *get rich*:
-it answers each prompt with the rarest valid word it can think of.
+answerer. Plays both **Daily Dive** and **Puffer Party**.
 
 ## How it works
 
@@ -33,31 +34,23 @@ Temporary add-ons unload when Firefox restarts. Re-load after a restart.
 
 ## Use
 
+### Daily Dive
+
 1. Go to `https://krillion.io/`.
-2. Click **descent** to start the daily dive.
+2. Click **descent** to start.
 3. The extension reads each `.prompt`, asks the model for a rare-but-valid answer,
-   fills the input, and clicks **DIVE**. Results are logged to the console
-   (`[Krillionaire] result: …`) and shown in a small gold badge (bottom-right).
+   fills the input, and clicks **DIVE**.
 
-## Files
+### Puffer Party
 
-- `manifest.json` — MV2 manifest (persistent background, simplest for local testing).
-- `background.js` — OpenRouter call (`askModel`); message handlers `getAnswer` / `test`;
-  toolbar icon → opens options.
-- `content.js` — DOM driver for Daily Dive (prompt → answer → submit → read result).
-- `options.html` / `options.js` — API key, model, auto-play toggle (the "richy" themed page).
-- `assets/` — branding:
-  - `logo.png` — master logo (1254×1254).
-  - `coin.png` — coin asset (1266×1242).
-  - `icons/` — generated sizes: `icon{16,32,48,96,128,256,512}.png` (manifest icons),
-    `coin{32,96}.png` (badge + options decorations).
-- `scripts/gen-icons.ps1` — regenerates icon sizes from `logo.png` / `coin.png`.
-- `goal.md` — project goal.
-- `findings.md` — reverse-engineered site internals.
+1. Join a party room at `https://krillion.io/party/…`.
+2. On your turn the extension answers automatically, avoiding words your friends
+   have already said this round.
+
+Results are logged to the console (`[Krillionaire] result: …`) and shown in a
+small gold badge (bottom-right).
 
 ## Notes
 
 - Rarity is graded server-side after submit; the model just guesses an obscure answer.
 - MV2 is used for reliability with `about:debugging`; migrate to MV3 if publishing to AMO.
-- Regenerate icon sizes after changing the art with
-  `powershell -ExecutionPolicy Bypass -File scripts\gen-icons.ps1`.
