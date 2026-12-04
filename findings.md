@@ -69,5 +69,14 @@ content script. The extension drives the DOM; it does NOT call the API directly.
   never repeat any word (your own or others'). Track used words per prompt.
 
 ## AI model
-- OpenCode DeepSeek v4.1 Flash (testing). Must answer within the per-prompt timer.
-- Runtime invocation endpoint/key: TBD.
+- Default model: **`deepseek/deepseek-v4.1-flash-1017`** (configurable in options).
+- Runs from the **background script** (`background.js` → `askModel`), which owns the host
+  permission `https://openrouter.ai/*`. The content script only sends `{type:"getAnswer"}`.
+- Endpoint: `POST https://openrouter.ai/api/v1/chat/completions`.
+  - Headers: `Authorization: Bearer <key>`, `HTTP-Referer: https://krillion.io`, `X-Title: Krillionaire`.
+  - Body: `{ model, messages, temperature (daily 1.0 / party 0.6), max_tokens: 40, reasoning: { enabled: false } }`.
+  - `reasoning.enabled:false` disables DeepSeek V4.1 Flash's thinking mode for speed.
+- API key read from `browser.storage.local` (`apiKey`); never exposed to the page.
+- Answer parsing: `message.content` → `message.reasoning_content` → `message.reasoning` (fallback
+  chain, since DeepSeek sometimes returns the answer only in `reasoning_content`), then stripped
+  of quotes/trailing punctuation.

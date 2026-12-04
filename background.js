@@ -89,6 +89,11 @@ async function askModel(prompt, usedWords, mode) {
   return cleanAnswer(content);
 }
 
+// Toolbar icon → open the options page (where the API key lives).
+browser.browserAction.onClicked.addListener(() => {
+  browser.runtime.openOptionsPage();
+});
+
 browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg) return;
 

@@ -4,48 +4,233 @@
   <meta charset="utf-8" />
   <title>Krillionaire — Options</title>
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+      --gold: #f6c944;
+      --gold-bright: #ffe08a;
+      --gold-deep: #b8860b;
+      --emerald: #1f9a63;
+      --bg: #04120d;
+      --panel: #081c14;
+      --panel-2: #0b241a;
+      --line: rgba(246, 201, 68, 0.28);
+      --text: #eaf6ee;
+      --muted: #9db8a5;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      margin: 0; padding: 32px; background: #050a14; color: #dbe9ff;
-      font: 14px/1.6 system-ui, sans-serif; max-width: 560px;
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 500px at 50% -10%, rgba(246, 201, 68, 0.14), transparent 60%),
+        radial-gradient(900px 600px at 85% 110%, rgba(31, 154, 99, 0.18), transparent 60%),
+        linear-gradient(180deg, #04120d 0%, #06210f 100%);
+      background-attachment: fixed;
     }
-    h1 { font-size: 20px; margin: 0 0 4px; }
-    p.sub { margin: 0 0 24px; color: #7d95b8; }
-    label { display: block; margin: 20px 0 6px; color: #9fb8dd; }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 224, 138, 0.08);
+    }
+
+    /* ---- brand header ---- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 4px 12px rgba(246, 201, 68, 0.35));
+    }
+    .brand-text { min-width: 0; }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tag {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .coin {
+      width: 40px;
+      height: 40px;
+      margin-left: auto;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 3px 10px rgba(246, 201, 68, 0.4));
+      animation: spin 9s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
+    }
+
+    .divider {
+      height: 1px;
+      margin: 18px 0 6px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    /* ---- form ---- */
+    label {
+      display: block;
+      margin: 18px 0 6px;
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
     input[type="password"], input[type="text"] {
-      width: 100%; box-sizing: border-box; padding: 9px 10px;
-      background: #0a1220; color: #dbe9ff; border: 1px solid #24405f;
-      border-radius: 6px; font: inherit;
+      width: 100%;
+      padding: 11px 12px;
+      background: #050f0a;
+      color: var(--text);
+      border: 1px solid rgba(157, 184, 165, 0.25);
+      border-radius: 8px;
+      font: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .row { display: flex; gap: 16px; align-items: center; margin-top: 20px; }
+    input[type="password"]:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(246, 201, 68, 0.18);
+    }
+    .hint {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hint a { color: var(--gold); text-decoration: none; }
+    .hint a:hover { text-decoration: underline; }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 0;
+      cursor: pointer;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
     button {
-      padding: 9px 16px; border-radius: 6px; border: 1px solid #2c4a6e;
-      background: #0f2238; color: #dbe9ff; font: inherit; cursor: pointer;
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-    button.primary { background: #0e4b72; border-color: #2b78a8; }
-    #status { margin-top: 16px; min-height: 1.4em; color: #7fe0b0; }
+    button:active { transform: translateY(1px); }
+    button.primary {
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, #f9d976 0%, #e9b62c 100%);
+      color: #2a1d00;
+      box-shadow: 0 6px 18px rgba(246, 201, 68, 0.28);
+    }
+    button.primary:hover { box-shadow: 0 8px 24px rgba(246, 201, 68, 0.4); }
+    button.ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold-bright);
+    }
+    button.ghost:hover { background: rgba(246, 201, 68, 0.08); }
+
+    #status {
+      margin-top: 16px;
+      min-height: 1.4em;
+      color: #7fe0b0;
+      font-size: 13px;
+    }
     #status.err { color: #ff9f9f; }
-    .hint { color: #7d95b8; font-size: 12px; }
+
+    .footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <h1>Krillionaire</h1>
-  <p class="sub">AI answerer for Krillion. Keys are stored locally in your browser.</p>
+  <div class="card">
+    <header class="brand">
+      <img class="logo" src="assets/icons/icon256.png" alt="Krillionaire logo" />
+      <div class="brand-text">
+        <h1>KRILLIONAIRE</h1>
+        <p class="tag">Turn prompts into profit.</p>
+      </div>
+      <img class="coin" src="assets/icons/coin96.png" alt="" aria-hidden="true" />
+    </header>
 
-  <label for="apiKey">OpenRouter API key</label>
-  <input id="apiKey" type="password" placeholder="sk-or-…" autocomplete="off" />
-  <div class="hint">Create one at openrouter.ai/settings/keys. Stored in storage.local only.</div>
+    <div class="divider"></div>
 
-  <label for="model">Model</label>
-  <input id="model" type="text" value="deepseek/deepseek-v4.1-flash-1017" />
+    <label for="apiKey">OpenRouter API key</label>
+    <input id="apiKey" type="password" placeholder="sk-or-…" autocomplete="off" />
+    <div class="hint">
+      Create one at <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a>.
+      Stored in <code>storage.local</code> only.
+    </div>
 
-  <label><input id="autoPlay" type="checkbox" checked /> Auto-play when a prompt appears</label>
+    <label for="model">Model</label>
+    <input id="model" type="text" value="deepseek/deepseek-v4.1-flash-1017" />
 
-  <div class="row">
-    <button id="save" class="primary">Save</button>
-    <button id="test">Save &amp; test</button>
+    <label class="check">
+      <input id="autoPlay" type="checkbox" checked />
+      Auto-play when a prompt appears
+    </label>
+
+    <div class="row">
+      <button id="save" class="primary">Save</button>
+      <button id="test" class="ghost">Save &amp; test</button>
+    </div>
+    <div id="status"></div>
+
+    <div class="footer">
+      🪙 Keys never leave your machine except in the OpenRouter request.
+    </div>
   </div>
-  <div id="status"></div>
 
   <script src="options.js"></script>
 </body>

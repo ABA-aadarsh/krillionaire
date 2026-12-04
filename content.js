@@ -132,14 +132,29 @@
     el.id = "krill-badge";
     el.style.cssText =
       "position:fixed;right:12px;bottom:12px;z-index:999999;" +
-      "background:rgba(5,10,20,.85);color:#9fe8ff;font:12px/1.4 monospace;" +
-      "padding:8px 10px;border:1px solid rgba(159,232,255,.35);border-radius:6px;" +
-      "max-width:340px;pointer-events:none;";
+      "display:flex;align-items:center;gap:8px;" +
+      "background:linear-gradient(180deg,rgba(8,28,20,.92),rgba(4,18,13,.92));" +
+      "color:#ffe08a;font:12px/1.4 monospace;padding:6px 12px 6px 6px;" +
+      "border:1px solid rgba(246,201,68,.35);border-radius:999px;" +
+      "max-width:360px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4);";
+
+    const img = document.createElement("img");
+    img.src = browser.runtime.getURL("assets/icons/coin32.png");
+    img.alt = "";
+    img.style.cssText = "width:20px;height:20px;flex:0 0 auto;";
+
+    const text = document.createElement("span");
+    text.id = "krill-badge-text";
+    text.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+    el.appendChild(img);
+    el.appendChild(text);
     document.body.appendChild(el);
     return el;
   }
   function showBadge(text) {
-    badge().textContent = text;
+    const el = badge();
+    el.querySelector("#krill-badge-text").textContent = text;
   }
 
   function watchResult() {

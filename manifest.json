@@ -3,6 +3,15 @@
   "name": "Krillionaire",
   "version": "0.1.0",
   "description": "Auto-plays Krillion's Daily Dive (and later Puffer Party) with an AI answerer.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "96": "assets/icons/icon96.png",
+    "128": "assets/icons/icon128.png",
+    "256": "assets/icons/icon256.png",
+    "512": "assets/icons/icon512.png"
+  },
   "permissions": [
     "storage",
     "https://openrouter.ai/*"
@@ -10,6 +19,14 @@
   "background": {
     "scripts": ["background.js"],
     "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Krillionaire",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png"
+    }
   },
   "content_scripts": [
     {
@@ -22,6 +39,9 @@
     "page": "options.html",
     "open_in_tab": true
   },
+  "web_accessible_resources": [
+    "assets/icons/coin32.png"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "krillionaire@krillion.local",
