@@ -70,25 +70,62 @@
 
   // Accumulate other players' answers as their .pf-say bubbles update. The bubble
   // mirrors live typing (e.g. "c", "co", "coff", "coffee"), so only commit a word
-  // once it has been stable long enough to be the settled answer.
-  const saySeen = new Map();       // element -> last observed text
-  const sayChanged = new Map();    // element -> timestamp of last text change
+  // once it has been stable. Each word is attributed to the prompt that was active
+  // when it FIRST appeared (not when it settled), so a slow settle straddling a
+  // category transition can't land the word under the wrong prompt.
+  const saySeen = new Map();       // element -> { text, since, prompt }
   const sayCommitted = new Map();  // element -> last text committed to history
-  const SETTLE_MS = 1000;
+  const SETTLE_MS = 800;
+  let watchPrompt = "";            // prompt the say-tracking state was built for
+
+  function commitSay(el, text, prompt) {
+    if (!text) return;
+    if (sayCommitted.get(el) === text) return;
+    addUsedWord(prompt, text);
+    sayCommitted.set(el, text);
+  }
+
+  // At a prompt boundary, commit every still-visible bubble to the OLD prompt.
+  // This catches answers that never got a chance to settle before the round moved on.
+  function flushSays() {
+    document.querySelectorAll(".pf-seat .pf-say").forEach((el) => {
+      const t = el.textContent.trim();
+      const prev = saySeen.get(el);
+      if (t) commitSay(el, t, (prev && prev.prompt) || watchPrompt);
+    });
+  }
 
   function watchSays() {
     const now = Date.now();
+
+    // New prompt: flush the old prompt's still-visible answers, then reset state so
+    // the same word can be committed again under the new prompt.
+    if (activePrompt && activePrompt !== watchPrompt) {
+      if (watchPrompt) flushSays();
+      watchPrompt = activePrompt;
+      saySeen.clear();
+      sayCommitted.clear();
+    }
+
     document.querySelectorAll(".pf-seat .pf-say").forEach((el) => {
       const t = el.textContent.trim();
-      if (saySeen.get(el) !== t) {
-        saySeen.set(el, t);
-        sayChanged.set(el, now);
-        return; // text is still changing; do not commit yet
+      const prev = saySeen.get(el);
+
+      if (!prev || prev.text !== t) {
+        // Bubble cleared before it settled → commit the last non-empty value, so a
+        // fast-clearing answer isn't lost. (Non-empty→non-empty is live typing;
+        // never commit a fragment.)
+        if (prev && prev.text && !t) {
+          commitSay(el, prev.text, prev.prompt || watchPrompt);
+        }
+        saySeen.set(el, { text: t, since: now, prompt: activePrompt || watchPrompt });
+        return;
       }
-      if (!t || sayCommitted.get(el) === t) return;
-      if (now - (sayChanged.get(el) || 0) >= SETTLE_MS) {
-        addUsedWord(activePrompt, t);
-        sayCommitted.set(el, t);
+
+      // Stable text: commit once it has been present long enough.
+      if (!t) return;
+      if (now - prev.since >= SETTLE_MS) {
+        commitSay(el, t, prev.prompt || watchPrompt);
       }
     });
   }
@@ -203,6 +240,10 @@
 
   async function answerCurrent(prompt) {
     const party = isParty();
+    // It's our turn, so every other player's bubble now holds their FINAL answer
+    // (no one else is typing). Force-commit all visible bubbles immediately — the
+    // settle window is too slow when the turn rotates quickly and would miss a word.
+    if (party) flushSays();
     const used = party ? collectUsedWords(prompt) : [];
     if (party) log(`party turn: prompt "${prompt}" · used: ${used.join(", ") || "(none)"}`);
 
@@ -224,7 +265,14 @@
         return;
       }
       const answer = resp.answer;
-      used.push(normalize(answer));
+      const key = normalize(answer);
+      // Local guard: the model sometimes repeats a word already used this round
+      // despite the instruction. Never submit a duplicate.
+      if (used.includes(key)) {
+        log(`AI repeated a used word "${answer}" — trying another`);
+        continue;
+      }
+      used.push(key);
       log(`attempt ${attempt} (${party ? "party" : "daily"}): prompt "${prompt}" → "${answer}"`);
 
       const ok = await submit(answer);
@@ -243,7 +291,16 @@
       }
       if (outcome === "rejected") {
         log(`rejected: "${answer}" — trying another`);
+        // Remember rejected answers ("no echo" = not in the game's answer bank,
+        // "already said" = duplicate) so the model never re-suggests them.
+        addUsedWord(prompt, answer);
         await waitUntil(() => !/no echo|already said/i.test(document.body.innerText), 4000);
+        // A rejection can cost a life and hand the turn to the next puffer.
+        // Re-check before burning another attempt on a turn we no longer hold.
+        if (party && !isMyTurnParty()) {
+          log("turn passed after rejection — stopping this turn");
+          return;
+        }
         continue;
       }
       log("no clear outcome in time — moving on");

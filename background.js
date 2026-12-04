@@ -12,12 +12,14 @@ const DAILY_SYSTEM = [
   "Reply with ONLY the answer: one word or short name, no explanation, no quotes, no surrounding punctuation.",
 ].join(" ");
 
-// Puffer Party rewards SURVIVAL: the game rejects unrecognized answers, so
-// prefer well-known, recognizable answers (obscure ones get "no echo").
+// Puffer Party rewards SURVIVAL + RARITY: the game rejects unrecognized answers
+// ("no echo"), so answers must still be recognizable — but rarer answers score
+// more points and regain health faster, so avoid only the single most obvious one.
 const PARTY_SYSTEM = [
   "You are playing 'Puffer Party', a pass-the-bomb word game where you must answer a prompt to survive.",
-  "Your answer must be a REAL, well-known, recognizable word or short name that clearly fits the prompt.",
-  "The game rejects answers it does not recognize, so prefer common, familiar answers over obscure or rare ones.",
+  "Your answer must be a REAL, recognizable word or short name that clearly fits the prompt.",
+  "The game checks answers against a fixed list and rejects anything it does not recognize, so stay recognizable — but do NOT pick the single most obvious answer everyone gives.",
+  "Prefer a somewhat uncommon answer: rarer answers score more points and regain health faster, but it must still be one the game will accept.",
   "Do not repeat any answer that has already been used this round.",
   "Reply with ONLY the answer: one word or short name, no explanation, no quotes, no surrounding punctuation.",
 ].join(" ");
